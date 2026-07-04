@@ -1,0 +1,62 @@
+# Build output
+bin/
+obj/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# .NET user secrets
+secrets.json
+
+# Logs
+*.log
+
+# Environment / config overrides
+appsettings.*.json
+!appsettings.Development.json
+
+# Entity Framework migrations snapshot (generated)
+# Uncomment if you want to exclude it; usually committed for EF tooling
+# Migrations/
+
+# NuGet
+*.nupkg
+.nuget/
+packages/
+project.lock.json
+
+# dotnet publish output
+publish/
+
+# Certificates / keys
+*.pfx
+*.p12
+*.cer
+*.pem
+*.key
+
+# dotnet local tool config
+.config/
+
+# SQLite (if switching from Postgres locally)
+*.db
+*.sqlite
+
+# Test results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Rider / Visual Studio
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# macOS
+.DS_Store

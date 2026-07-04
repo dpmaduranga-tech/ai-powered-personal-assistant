@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#080c1a] text-slate-100 antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-600;
+  }
+
+  input[type='datetime-local']::-webkit-calendar-picker-indicator {
+    filter: invert(0.5);
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(15, 20, 40, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-400 to-indigo-400 bg-clip-text text-transparent;
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 24px rgba(139, 92, 246, 0.25);
+  }
+
+  .input-dark {
+    @apply w-full bg-slate-800 border border-slate-700 text-white placeholder-slate-500
+           rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-violet-500
+           focus:border-transparent transition-all duration-200;
+  }
+
+  .select-dark {
+    @apply w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-2.5
+           focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500
+           hover:to-indigo-500 text-white font-semibold rounded-xl py-2.5 px-4
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
+           shadow-lg shadow-violet-900/30 flex items-center justify-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl px-4 py-2.5
+           transition-all duration-200 font-medium;
+  }
+
+  .card-dark {
+    @apply bg-slate-900 border border-slate-800 rounded-2xl;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           transition-all duration-200 cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply bg-violet-600/15 text-violet-400 border border-violet-500/20;
+  }
+
+  .nav-item-inactive {
+    @apply text-slate-400 hover:text-white hover:bg-slate-800;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-slow { animation: pulse-slow 4s ease-in-out infinite; }
